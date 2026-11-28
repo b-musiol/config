@@ -18,14 +18,16 @@ local full_timestamp_code = "%Y-%m-%d_%H%M%S.%N"
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 
 local wide_monitor = "DP-1"
-local side_monitor = "DP-3"
-
+local side_monitor = "DP-2"
+local bitdepth = 10
 
 hl.monitor({
     output = wide_monitor,
     mode = "5120x1440@165.0",
     position = "0x190",
-    scale = 1.0
+    scale = 1.0,
+    vrr=1,
+    bitdepth=bitdepth
 })
 hl.monitor({
     output = side_monitor,
@@ -41,10 +43,11 @@ hl.monitor({
 ---------------------
 
 -- Set programs that you use
-local terminal    = "alacritty"
-local fileManager = terminal .." -e mc"
-local browser     = "firefox"
-local menu        = "hyprlauncher"
+local terminal       = "alacritty"
+local fileManager    = terminal .." -e mc"
+local fileManagerGUI = "luciole"
+local browser        = "firefox"
+local menu           = "hyprlauncher"
 
 
 
@@ -240,6 +243,7 @@ hl.config({
         force_default_wallpaper = 0,    -- Set to 0 or 1 to disable the anime mascot wallpapers
         disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
         middle_click_paste      = false,
+        vrr = 1
     },
 })
 
@@ -299,6 +303,7 @@ hl.bind(mainMod .. " + CTRL + SHIFT + ALT + Q", hl.dsp.window.kill())
 -- closeWindowBind:set_enabled(false)
 hl.bind("CTRL + ALT + DELETE", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + CTRL + E", hl.dsp.exec_cmd(fileManagerGUI))
 hl.bind(mainMod .. " + ALT + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + CTRL + V", hl.dsp.exec_cmd("noctalia msg panel-toggle clipboard"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
