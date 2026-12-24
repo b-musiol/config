@@ -45,7 +45,7 @@
       }
     }
   },
-  "light": {
+    "light": {
     "mPrimary": "#59000e",
     "mSecondary": "#1e5e50",
     "mTertiary": "#960018",
@@ -56,21 +56,21 @@
     "mOnError": "#000000",
     "mOnSurface": "#000000",
     "mSurface": "#ffffff",
-    "mOnSurfaceVariant": "#201e1e",
-    "mSurfaceVariant": "#f5f5e9",
-    "mOutline": "#75715e",
-    "mShadow": "#272822",
-    "mHover": "#3a3a32",
-    "mOnHover": "#f5f5e9",
+    "mOnSurfaceVariant": "#1c2023",
+    "mSurfaceVariant": "#f7f8fa",
+    "mOutline": "#6b7280",
+    "mShadow": "#2a2e35",
+    "mHover": "#3d434b",
+    "mOnHover": "#f7f8fa",
     "terminal": {
-      "foreground": "#272822",
-      "background": "#f5f5e9",
-      "cursorText": "#f5f5e9",
-      "cursor": "#272822",
-      "selectionFg": "#f5f5e9",
-      "selectionBg": "#272822",
+      "foreground": "#2a2e35",
+      "background": "#f7f8fa",
+      "cursorText": "#f7f8fa",
+      "cursor": "#2a2e35",
+      "selectionFg": "#f7f8fa",
+      "selectionBg": "#2a2e35",
       "normal": {
-        "black": "#272822",
+        "black": "#2a2e35",
         "red": "#960018",
         "green": "#a6e22e",
         "yellow": "#f4bf75",
@@ -80,14 +80,14 @@
         "white": "#f8f8f2"
       },
       "bright": {
-        "black": "#75715e",
+        "black": "#6b7280",
         "red": "#960018",
         "green": "#a6e22e",
         "yellow": "#f4bf75",
         "blue": "#66d9ef",
         "magenta": "#ae81ff",
         "cyan": "#a1efe4",
-        "white": "#f9f8f5"
+        "white": "#ffffff"
       }
     }
   }
