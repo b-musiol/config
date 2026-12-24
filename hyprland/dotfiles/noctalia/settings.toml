@@ -1,9 +1,8 @@
-config_version = 13
-
 [bar]
 order = [ "default", "bar" ]
 
     [bar.bar]
+    border = "tertiary"
     border_width = 2.0
     center = [ "audio_visualizer", "spacer", "clock", "spacer", "date" ]
     enabled = true
@@ -22,6 +21,7 @@ order = [ "default", "bar" ]
         enabled = false
 
     [bar.default]
+    border = "tertiary"
     border_width = 2.0
     center = [ "active_window", "spacer", "clock", "spacer", "date", "spacer", "audio_visualizer" ]
     end = [
@@ -42,6 +42,7 @@ order = [ "default", "bar" ]
         "control-center",
         "session"
     ]
+    font_weight = 700
     icon_color = "secondary"
     margin_edge = 10
     margin_ends = 20
@@ -52,12 +53,29 @@ order = [ "default", "bar" ]
     thickness = 40
     widget_spacing = 10
 
+        [bar.default.monitor.DP-2]
+        center = [ "active_window", "clock", "spacer_2", "date" ]
+        enabled = false
+        end = [
+            "media",
+            "tray",
+            "notifications",
+            "clipboard",
+            "network",
+            "bluetooth",
+            "volume",
+            "brightness",
+            "battery",
+            "control-center",
+            "session"
+        ]
+
         [bar.default.monitor.DP-3]
         enabled = false
 
         [[bar.default.capsule_group]]
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g1"
         members = [ "wallpaper", "wallhaven" ]
         opacity = 1.0
@@ -65,7 +83,7 @@ order = [ "default", "bar" ]
 
         [[bar.default.capsule_group]]
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g2"
         members = [ "cpu-usage", "gpu-usage", "gpu-vram", "ram_usage" ]
         opacity = 1.0
@@ -73,7 +91,7 @@ order = [ "default", "bar" ]
 
         [[bar.default.capsule_group]]
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g3"
         members = [ "cpu-temp", "gpu-temp" ]
         opacity = 1.0
@@ -81,7 +99,7 @@ order = [ "default", "bar" ]
 
         [[bar.default.capsule_group]]
         enabled = true
-        fill = "surface_variant"
+        fill = "surface_container"
         id = "g4"
         members = [ "network_tx", "network_rx" ]
         opacity = 1.0
@@ -127,13 +145,22 @@ widget_order = []
 [dock]
 border = "tertiary"
 
+[hooks]
+theme_mode_changed = "~/.config/noctalia/noctalia_theme_switch_hook.fish"
+
 [location]
+address = "Hattingen, Deutschland"
 auto_locate = true
 
 [lockscreen_widgets]
 enabled = false
 schema_version = 2
-widget_order = [ "lockscreen-login-box@WAYLAND-1", "lockscreen-login-box@DP-3", "lockscreen-login-box@DP-1" ]
+widget_order = [
+    "lockscreen-login-box@DP-2",
+    "lockscreen-login-box@WAYLAND-1",
+    "lockscreen-login-box@DP-3",
+    "lockscreen-login-box@DP-1"
+]
 
     [lockscreen_widgets.grid]
     cell_size = 16
@@ -152,7 +179,7 @@ widget_order = [ "lockscreen-login-box@WAYLAND-1", "lockscreen-login-box@DP-3", 
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = true
@@ -163,6 +190,35 @@ widget_order = [ "lockscreen-login-box@WAYLAND-1", "lockscreen-login-box@DP-3", 
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 540.0
+    cy = 1596.4444580078125
+    output = "DP-2"
+    placement_height = 1920.0
+    placement_width = 1080.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -179,7 +235,7 @@ widget_order = [ "lockscreen-login-box@WAYLAND-1", "lockscreen-login-box@DP-3", 
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-3".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = true
@@ -190,6 +246,7 @@ widget_order = [ "lockscreen-login-box@WAYLAND-1", "lockscreen-login-box@DP-3", 
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
@@ -206,7 +263,7 @@ widget_order = [ "lockscreen-login-box@WAYLAND-1", "lockscreen-login-box@DP-3", 
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@WAYLAND-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = true
@@ -217,15 +274,13 @@ widget_order = [ "lockscreen-login-box@WAYLAND-1", "lockscreen-login-box@DP-3", 
         show_keyboard_layout = true
         show_login_button = true
         show_media = true
+        show_password_reveal = true
         show_session_buttons = true
         show_unlock_hint = true
         show_weather = true
 
 [nightlight]
 temperature_night = 5500
-
-[hooks]
-theme_mode_changed = "~/.config/noctalia/noctalia_theme_switch_hook.fish"
 
 [notification]
 position = "top_center"
@@ -319,17 +374,22 @@ gpu_poll_seconds = 5
 builtin = "Tokyo-Night"
 community_palette = "Occult Umbral"
 custom_palette = "Carmine"
-mode = "auto"
+mode = "light"
 source = "custom"
 wallpaper_scheme = "m3-content"
 
+    [theme.templates]
+    builtin_ids = [ "luciole" ]
+
 [wallpaper]
 directory = "/home/musiba/Pictures/wallpapers/rotation/static"
+directory_dark = "/home/musiba/Pictures/wallpapers/rotation/static/dark"
+directory_light = "/home/musiba/Pictures/wallpapers/rotation/static/light"
 transition_on_startup = true
 
     [wallpaper.automation]
     enabled = true
-    interval_seconds = 600
+    interval_seconds = 120
 
 [widget.active_window]
 max_length = 700
@@ -404,6 +464,9 @@ show_value = true
 stat = "ram_used"
 type = "sysmon"
 visualization = "graph"
+
+[widget.spacer_2]
+type = "spacer"
 
 [widget.sysmon]
 stat = "ram_used"
