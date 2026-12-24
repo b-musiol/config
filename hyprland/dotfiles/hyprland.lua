@@ -84,6 +84,7 @@ hl.env("QT_QPA_PLATFORM", "wayland")
 hl.env("PROTON_ENABLE_WAYLAND", "1")
 --hl.env("QT_QPA_PLATFORMTHEME", "hyprqt6engine")
 hl.env("EDITOR", "nano")
+hl.env("GTK_USE_PORTAL", "1")
 hl.env("TERMINAL", terminal)
 hl.env("Search_Engine", "https://duckduckgo.com/?q={}")
 hl.env("MOZ_ENABLE_WAYLAND", "1")
@@ -122,7 +123,7 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = "rgba(aaaaaaff)",
+            active_border   = "rgba(34a089ff)",
             inactive_border = "rgba(59000eff)",
         },
 
@@ -136,12 +137,23 @@ hl.config({
     },
 
     decoration = {
+        glow = {
+            enabled = true,
+            color = 0x00ffffff,
+            color_inactive = 0xff59000e,
+            range = 30,
+            render_power = 4
+        },
+
         rounding       = 16,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
-        inactive_opacity = 1.0,
+        inactive_opacity = 0.98,
+
+        dim_inactive = false,
+        dim_strength = 0.05,
 
         shadow = {
             enabled      = true,
@@ -224,7 +236,7 @@ hl.config({
         orientation = "center",
         always_keep_position = true,
         slave_count_for_center_master = 0,
-        new_status = "inherit",
+        new_status = "inherit"
     },
 })
 
@@ -339,6 +351,7 @@ hl.bind(mainMod .. " + CTRL + left",  hl.dsp.window.swap({ direction = "left" })
 hl.bind(mainMod .. " + CTRL + right", hl.dsp.window.swap({ direction = "right" }))
 hl.bind(mainMod .. " + CTRL + up",    hl.dsp.window.swap({ direction = "up" }))
 hl.bind(mainMod .. " + CTRL + down",  hl.dsp.window.swap({ direction = "down" }))
+hl.bind(mainMod .. " + HOME", hl.dsp.layout("swapwithmaster master"))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
