@@ -84,6 +84,7 @@ hl.env("QT_QPA_PLATFORM", "wayland")
 hl.env("PROTON_ENABLE_WAYLAND", "1")
 --hl.env("QT_QPA_PLATFORMTHEME", "hyprqt6engine")
 hl.env("EDITOR", "nano")
+hl.env("TERMINAL", terminal)
 hl.env("Search_Engine", "https://duckduckgo.com/?q={}")
 hl.env("MOZ_ENABLE_WAYLAND", "1")
 
